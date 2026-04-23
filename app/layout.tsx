@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -51,6 +52,7 @@ export default async function RootLayout({
           <Footer />
           <StickyMobileCTA label={dict.home.contactCta} />
         </I18nProvider>
+        <Analytics />
       </body>
     </html>
   );
