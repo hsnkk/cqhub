@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
 import { dictionaries } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/locale";
-import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "서비스",
-  description: `${siteConfig.name} 비즈니스·방송·의료 통역 서비스`,
-};
+export const metadata = pageMetadata({
+  title: "서비스 안내",
+  description:
+    "동시통역·순차통역·수행통역, 비즈니스·방송·의료 통역 등 CQ HUB 서비스 개요. 현장 맞춤 통역 지원과 일정 문의 방법을 안내합니다.",
+  path: "/service",
+});
 
 export default async function ServicePage() {
   const locale = await getRequestLocale();

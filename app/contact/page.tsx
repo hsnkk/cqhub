@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { dictionaries } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/locale";
-import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "문의",
-  description: `${siteConfig.name} 통역·상담 문의`,
-};
+export const metadata = pageMetadata({
+  title: "견적·문의",
+  description:
+    "통역 일정·분야·언어 방향을 남겨 주시면 CQ HUB에서 검토 후 연락드립니다. 동시통역·순차통역·행사·촬영 문의를 받습니다.",
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const locale = await getRequestLocale();

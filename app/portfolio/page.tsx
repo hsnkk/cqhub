@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
 import {
   portfolioCategoryOrder,
@@ -8,12 +7,14 @@ import {
 } from "@/lib/portfolio-data";
 import { dictionaries } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/locale";
-import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "포트폴리오",
-  description: `${siteConfig.name} 주요 통역·현장 경험`,
-};
+export const metadata = pageMetadata({
+  title: "분야별 경력",
+  description:
+    "CQ HUB 통역 에이전시의 비즈니스·방송·촬영·의료·전시 등 분야별 대표 경력 요약. 상세 레퍼런스는 문의 시 안내합니다.",
+  path: "/portfolio",
+});
 
 function itemsByCategory(category: PortfolioCategory) {
   return portfolioItems.filter((item) => item.category === category);

@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { dictionaries } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/locale";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "소개",
-  description: `${siteConfig.name} 대표 최찬규 · 한일 통역 경력`,
-};
+export const metadata = pageMetadata({
+  title: "대표소개",
+  description:
+    "CQ HUB 대표 최찬규 소개. 일본 현지 실무·대기업 통번역 경험을 바탕으로 한일 비즈니스·전문 분야 통역을 제공합니다.",
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const locale = await getRequestLocale();
