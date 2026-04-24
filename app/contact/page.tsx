@@ -4,9 +4,6 @@ import { dictionaries } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/locale";
 import { siteConfig } from "@/lib/site";
 
-/** Web3Forms 등 외부 HTTPS 호출이 Edge에서 막히거나 불안정한 경우를 줄이기 위해 Node에서 실행 */
-export const runtime = "nodejs";
-
 export const metadata: Metadata = {
   title: "문의",
   description: `${siteConfig.name} 통역·상담 문의`,
