@@ -60,10 +60,12 @@ export async function submitContact(
   const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
 
   if (accessKey) {
+    let res: Response;
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        cache: "no-store",
         body: JSON.stringify({
           access_key: accessKey,
           subject: `[CQ HUB 문의] ${name}`,
@@ -73,21 +75,40 @@ export async function submitContact(
           message: body,
         }),
       });
-      const data = (await res.json()) as { success?: boolean; message?: string };
-      if (data.success) {
-        return {
-          ok: true,
-          mode: "sent",
-          message: "문의가 접수되었습니다. 빠르게 연락드리겠습니다.",
-        };
-      }
+    } catch {
       return {
         ok: false,
-        message: data.message ?? "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+        message:
+          "메일 서버에 연결하지 못했습니다. 잠시 후 다시 시도하거나 이메일로 직접 문의해 주세요.",
       };
-    } catch {
-      return { ok: false, message: "네트워크 오류가 발생했습니다. 이메일로 직접 문의해 주세요." };
     }
+
+    const raw = await res.text();
+    let data: { success?: boolean; message?: string };
+    try {
+      data = JSON.parse(raw) as { success?: boolean; message?: string };
+    } catch {
+      const hint =
+        raw.length > 0 && raw.length < 180
+          ? raw.replace(/\s+/g, " ").trim()
+          : `HTTP ${res.status}`;
+      return {
+        ok: false,
+        message: `전송 응답을 처리하지 못했습니다. (${hint}) Web3Forms 키·도메인 설정을 확인해 주세요.`,
+      };
+    }
+
+    if (data.success) {
+      return {
+        ok: true,
+        mode: "sent",
+        message: "문의가 접수되었습니다. 빠르게 연락드리겠습니다.",
+      };
+    }
+    return {
+      ok: false,
+      message: data.message ?? "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    };
   }
 
   const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(`[CQ HUB] ${name}`)}&body=${encodeURIComponent(body)}`;
