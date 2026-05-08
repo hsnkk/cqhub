@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import logoImg from "@/app/logo.jpg";
+import logoImg from "@/app/logo.png";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { type Locale } from "@/lib/i18n";
 import { mainNav } from "@/lib/nav";
